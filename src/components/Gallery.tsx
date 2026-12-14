@@ -1,62 +1,27 @@
-import Image from "next/image";
-import { basePath } from "@/lib/base-path";
+import PhotoWall, { type Photo } from "@/components/PhotoWall";
 
-function ImagePlaceholderIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 shrink-0">
-      <rect x="3" y="4" width="18" height="16" rx="2" />
-      <circle cx="9" cy="10" r="1.5" />
-      <path d="M21 16l-5-5-4 4-2-2-5 5" />
-    </svg>
-  );
-}
-
-type Tile = {
-  label: string;
-  layoutClassName: string;
-  bgClassName: string;
-  image?: { src: string; alt: string; position?: string };
-};
-
-const tiles: Tile[] = [
-  {
-    label: "Hero action photograph",
-    layoutClassName: "aspect-[4/3] md:col-span-4 md:aspect-auto",
-    bgClassName: "bg-[linear-gradient(135deg,var(--forest-light),var(--terracotta))]",
-    image: {
-      src: "/images/gallery-hero-action.jpg",
-      alt: "A badminton player leaping to smash the shuttlecock in a packed arena",
-      position: "object-[38%_50%]",
-    },
-  },
-  {
-    label: "Match intensity",
-    layoutClassName: "aspect-[2/1] md:col-span-8 md:aspect-[2.55/1]",
-    bgClassName: "bg-terracotta",
-    image: {
-      src: "/images/match-intensity.webp",
-      alt: "Two table tennis players locked in a rally across the net",
-    },
-  },
-  {
-    label: "Players together",
-    layoutClassName: "aspect-[2/1] md:col-span-6",
-    bgClassName: "bg-[linear-gradient(135deg,var(--forest),var(--forest-light))]",
-    image: {
-      src: "/images/players-together.jpg",
-      alt: "Four players in matching green kits with their arms around each other on a badminton court",
-    },
-  },
-  {
-    label: "Venue and crowd atmosphere",
-    layoutClassName: "aspect-[2/1] md:col-span-6",
-    bgClassName: "bg-[linear-gradient(135deg,var(--terracotta),var(--forest))]",
-    image: {
-      src: "/images/venue-atmosphere.jpg",
-      alt: "A packed indoor arena with spectators watching a badminton match under stage lighting",
-      position: "object-[62%_50%]",
-    },
-  },
+// 1024x576 photos are marked `wide`; the rest are 1024x683.
+const photos: Photo[] = [
+  { file: "01.jpg", alt: "A badminton player in red stretching to reach a shot at the net", wide: true },
+  { file: "02.jpg", alt: "A table tennis player in red returning a ball as spectators look on" },
+  { file: "03.jpg", alt: "A table tennis rally seen over the shoulder of a Canada player" },
+  { file: "04.jpg", alt: "A badminton doubles pair in red, one leaping into a smash", wide: true },
+  { file: "05.jpg", alt: "A badminton doubles match watched by seated spectators" },
+  { file: "06.jpg", alt: "Two tennis players shaking hands at the net after a match" },
+  { file: "07.jpg", alt: "A tennis player stepping into a backhand on an indoor court" },
+  { file: "08.jpg", alt: "Badminton players and coaches talking between games" },
+  { file: "09.jpg", alt: "A badminton player lunging low for the shuttle with his partner behind", wide: true },
+  { file: "10.jpg", alt: "A badminton player jumping for an overhead smash as his partner gets ready", wide: true },
+  { file: "11.jpg", alt: "Tennis players huddled together talking tactics" },
+  { file: "12.jpg", alt: "A badminton player in navy crouched and ready to return" },
+  { file: "13.jpg", alt: "A squash player reaching low for the ball on a wooden court" },
+  { file: "14.jpg", alt: "Tennis players lined up courtside, rackets in hand" },
+  { file: "15.jpg", alt: "A table tennis player tossing the ball to serve" },
+  { file: "16.jpg", alt: "A table tennis doubles rally under arena lights" },
+  { file: "17.jpg", alt: "A badminton player lunging for a shuttle in front of watching teammates" },
+  { file: "18.jpg", alt: "A tennis player stretching up to serve under a white dome", wide: true },
+  { file: "19.jpg", alt: "A table tennis player in a black jersey watching the ball onto his bat" },
+  { file: "20.jpg", alt: "A tennis player leaping into a serve against a blue dome wall", wide: true },
 ];
 
 export default function Gallery() {
@@ -73,39 +38,7 @@ export default function Gallery() {
           A glimpse of the energy on court and the brotherhood beyond it.
         </p>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-12">
-          {tiles.map((tile) => (
-            <div
-              key={tile.label}
-              title={tile.label}
-              className={`group relative flex items-end overflow-hidden rounded-2xl p-5 ${tile.layoutClassName}`}
-            >
-              <div
-                className={`absolute inset-0 scale-100 transition-transform duration-300 group-hover:scale-105 ${tile.bgClassName}`}
-              >
-                {tile.image && (
-                  <Image
-                    src={`${basePath}${tile.image.src}`}
-                    alt={tile.image.alt}
-                    fill
-                    sizes="100vw"
-                    className={`object-cover ${tile.image.position ?? ""}`}
-                  />
-                )}
-              </div>
-              {tile.image && (
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"
-                />
-              )}
-              <span className="relative flex items-center gap-2 rounded-full bg-black/25 px-3 py-1.5 text-sm text-cream">
-                <ImagePlaceholderIcon />
-                {tile.label}
-              </span>
-            </div>
-          ))}
-        </div>
+        <PhotoWall photos={photos} />
       </div>
     </section>
   );

@@ -10,7 +10,7 @@ const navLinks = [
 export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--hairline)] bg-[var(--ink)]/95 backdrop-blur">
-      <div className="mx-auto flex items-center justify-between gap-3 px-6 py-4 sm:gap-6 lg:px-10">
+      <div className="mx-auto flex items-center justify-between gap-3 px-6 py-4 sm:gap-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-10">
         <a
           href="#top"
           title="Back to top"
@@ -44,7 +44,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 lg:justify-self-end">
           <a
             href="#register"
             className="hidden cursor-pointer rounded-full bg-terracotta px-5 py-2.5 text-sm font-medium text-cream transition-colors duration-200 hover:bg-terracotta-dark sm:inline-block"

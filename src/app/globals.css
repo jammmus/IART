@@ -23,6 +23,11 @@
   --font-body: var(--font-body);
 }
 
+/* Keep in-page links (#gallery etc.) from landing under the sticky header. */
+html {
+  scroll-padding-top: 3rem;
+}
+
 body {
   font-family: var(--font-body), Arial, Helvetica, sans-serif;
 }

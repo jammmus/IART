@@ -51,26 +51,6 @@ export default function Header() {
           >
             Register now
           </a>
-          <button
-            type="button"
-            aria-label="Share this page"
-            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--hairline)] text-cream transition-colors duration-200 hover:border-cream/40"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-4.5 w-4.5"
-            >
-              <path d="M12 16V4" />
-              <path d="M7 9l5-5 5 5" />
-              <path d="M5 16v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" />
-            </svg>
-          </button>
         </div>
       </div>
     </header>
